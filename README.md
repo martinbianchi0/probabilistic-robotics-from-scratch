@@ -25,7 +25,7 @@ Individual work, from I402 *Principios de la Robótica Autónoma* at Universidad
 
 ### 01 · Transforms, sensing and differential drive
 
-Affine 2D transforms — worked out by hand and scanned in — then a LIDAR scan read in the sensor frame and transformed into the global frame, then the forward kinematics of a differential-drive robot simulated over a command sequence. Runs on recorded odometry and scan data (`odom.csv`, `scan.pkl`); the figures compare the local sweep against the global reconstruction. All in one notebook, no ROS yet.
+Affine 2D transforms — worked out by hand and scanned in, which the handout explicitly allows — then a LIDAR scan read in the sensor frame and transformed into the global frame, then the forward kinematics of a differential-drive robot simulated over a command sequence. The odometry and scan data (`odom.csv`, `scan.pkl`) came with the assignment and are from the real robot; so did the LIDAR-to-robot transform and the seven wheel-velocity commands. Mine is the derivation, the `diffdrive` function and the plots: the figures compare the local sweep against the global reconstruction. All in one notebook, no ROS yet.
 
 ### 02 · Motion models and the Bayes filter
 
@@ -51,11 +51,11 @@ Localization and mapping at once, and the structure is the point: `my_fastslam.p
 
 What I did not write, and what the assignment hands over: the observations themselves. They arrive as range and bearing, and the handout states outright that *"se asume que los landmarks son identificables por lo que el problema de asociación de datos está resuelto"* — the correspondence is given, so there is no data association here. `features.py` and `feature_finder.py` are the course's files, carried over from stage 04, which take landmark positions from the map and synthesise noisy range/bearing readings; my changes to them are small ones (latched QoS so a late subscriber still receives the map, float casts, a smaller noise sigma). The two RViz marker helpers inside `my_fastslam.py` are the handout's code as well. The launch file and the RViz configuration for this stage *are* mine — the handout asks for both.
 
-A separate 1D mapping exercise (`punto1_mapeo_1d.py`) builds the intuition first: occupancy grid mapping with known poses, using the inverse sensor model over a sequence of range measurements. The figures show that 1D map evolving, the estimated trajectory, and the landmark estimates with their covariance ellipses.
+The assignment's first exercise, kept here as `punto1_mapeo_1d.py`, builds the intuition before any of that: occupancy grid mapping with known poses over a 2 m one-dimensional world, using the inverse sensor model on the ten range measurements the handout specifies. The figures show that 1D map evolving, the estimated trajectory, and the landmark estimates with their covariance ellipses.
 
 ### 06 · Six path planners, measured
 
-Artificial potential fields, Dijkstra, A\* (weights 1, 2, 5 and 10), Theta\*, RRT and RRT\*, all on the same 2D occupancy map, all reporting the same metrics. **The framework file was provided by the course and the planners were written into it**, keeping its original structure; the command-line interface that makes the runs reproducible was added on top.
+Artificial potential fields, Dijkstra, A\* (weights 1, 2, 5 and 10), Theta\*, RRT and RRT\*, all on the same 2D occupancy map, all reporting the same metrics. **The framework file was provided by the course and the planners were written into it**, keeping its original structure; the command-line interface that makes the runs reproducible was added on top. Each algorithm was taught as numbered pseudocode in the course tutorial — that is the level at which it was handed over, no planner code — and this is the one stage with no written handout in the archive, so the framework attribution rests on my own notes from the time rather than on a course document.
 
 The measured trade-off, from [`resultados/metricas.csv`](06-path-planning/resultados/metricas.csv):
 
@@ -85,15 +85,17 @@ MPLBACKEND=Agg python3 -B planning_framework/planning_framework.py --algorithm a
 
 The split below is not read off the code — it is what the course handouts say was provided and what they say to complete.
 
-**Course-provided.** The ROS 2 packages themselves, in every stage that has one: the skeletons (`setup.py`, `package.xml`, `resource/`, the linter tests), and beyond the skeletons —
+**Course-provided.** In stage 01, the odometry and scan data, the LIDAR mounting transform and the command sequence. From stage 02 on, the ROS 2 packages themselves: the skeletons (`setup.py`, `package.xml`, `resource/`, the linter tests), and beyond the skeletons —
 
 - stage 02: the whole `tp2` package including the `my_odometry` node, its launch file and its RViz configuration (*"descompriman el archivo y colóquenlo junto a sus otros paquetes de ROS"*), plus the `robot_functions.py` in which one function was to be completed;
 - stage 03: the `tp3` package, its launch file and RViz configuration, `likelihood.py` with the callback left empty, and `robot_functions.py` with the `particle` class already written;
 - stage 04: the `custom_msgs` package (`DeltaOdom`, `Belief`), the `my_ekf.py` initialization node, the launch file, the RViz configuration, and `features.py` / `feature_finder.py`;
 - stage 05: `features.py` and `feature_finder.py` again, and the two RViz marker helpers quoted in the handout;
-- stage 06: the planning framework file, with the planners written into it.
+- stage 06: the planning framework file, with the planners written into it, and the pseudocode for each algorithm.
 
-**Mine.** The estimation code, stage by stage: the notebook of stage 01; the three samplers, the motion model, the Bayes filter and `odometry_motion_model` in stage 02; the likelihood field, particle motion, `get_selected_state` and `update_particles` in stage 03; both EKF nodes with their Jacobians in stage 04; the FastSLAM filter — per-particle landmark EKFs, weighting, systematic resampling — plus this stage's launch file and RViz configuration in stage 05; the six planners and the CLI in stage 06. Every figure and every number.
+The handouts for stages 02–05 are the source for all of the above; they say what was provided and what was to be completed. Stage 06 has no written handout in the archive, so its line is the weakest one here.
+
+**Mine.** The estimation code, stage by stage: the derivations, `diffdrive` and the plots of stage 01; the three samplers, the motion model, the Bayes filter and `odometry_motion_model` in stage 02; the likelihood field, particle motion, `get_selected_state` and `update_particles` in stage 03; both EKF nodes with their Jacobians in stage 04; the FastSLAM filter — per-particle landmark EKFs, weighting, systematic resampling — plus this stage's launch file and RViz configuration in stage 05; the six planners and the CLI in stage 06. Every figure and every number.
 
 **Not included.** The course handouts, lecture slides and exams; the vendored `turtlebot3` and `DynamixelSDK` packages the workspace depended on (they are upstream ROS 2 packages, installable from source).
 
