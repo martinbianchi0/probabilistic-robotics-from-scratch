@@ -1,0 +1,12 @@
+algorithm,found,path_length,work_type,work_count,cost,seed,notes
+apf,False,39.00000000000009,steps,79,n/a,n/a,local_minimum=True
+dijkstra,True,71.35533905932733,expanded,2294,71.61963000052826,n/a,points=62
+astar_w1,True,71.35533905932733,expanded,1351,71.61963000052826,n/a,points=62
+astar_w2,True,73.94112549695424,expanded,306,74.78547881547485,n/a,points=65
+astar_w5,True,76.18376618407355,expanded,181,78.48978022621372,n/a,points=66
+astar_w10,True,99.59797974644663,expanded,154,100.5813365455894,n/a,points=89
+theta_star,True,65.74573261377675,expanded,1169,66.9412444116485,n/a,points=6
+rrt,True,102.28077561788983,nodes,1526,n/a,0,n/a
+rrt,True,91.39727573814652,nodes,315,n/a,1,n/a
+rrt,True,89.4583015134736,nodes,236,n/a,2,n/a
+rrt_star,True,65.87804171046784,nodes,2049,65.87804171046784,0,n/a
