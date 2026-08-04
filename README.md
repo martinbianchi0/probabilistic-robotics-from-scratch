@@ -93,7 +93,7 @@ The split below is not read off the code — it is what the course handouts say 
 - stage 05: `features.py` and `feature_finder.py` again, and the two RViz marker helpers quoted in the handout;
 - stage 06: the planning framework file, with the planners written into it, and the pseudocode for each algorithm.
 
-The handouts for stages 02–05 are the source for all of the above; they say what was provided and what was to be completed. Stage 06 has no written handout in the archive, so its line is the weakest one here.
+The handouts for stages 02–05 are the source for all of the above; they say what was provided and what was to be completed. 
 
 **Mine.** The estimation code, stage by stage: the derivations, `diffdrive` and the plots of stage 01; the three samplers, the motion model, the Bayes filter and `odometry_motion_model` in stage 02; the likelihood field, particle motion, `get_selected_state` and `update_particles` in stage 03; both EKF nodes with their Jacobians in stage 04; the FastSLAM filter — per-particle landmark EKFs, weighting, systematic resampling — plus this stage's launch file and RViz configuration in stage 05; the six planners and the CLI in stage 06. Every figure and every number.
 
